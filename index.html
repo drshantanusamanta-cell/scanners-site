@@ -379,6 +379,31 @@ const SCANNERS = [
       <path d="M4 36 60 8M4 60 60 32" stroke-width="2.2" stroke-opacity=".5"/>
       <path d="M4 48 60 20" stroke-width="2" stroke-opacity=".7" stroke-dasharray="3 5"/>
       <path d="M8 55 18 42 25 50 36 33 43 40 54 19"/><path d="M46 19h8v8"/></svg>`
+  },
+  {
+    title: "FII / DII Holdings Tracker",
+    tag: "Institutional Flows · Sector & Stock",
+    url: "https://fii-dii-tracker.streamlit.app",
+    accent: "#0e3d7e", accent2: "#00b894",
+    isNew: true,
+    desc: "Tracks where foreign (FII/FPI) and domestic institutions (mutual funds, insurance, pension) are moving money — by sector and by stock — as early as public data allows. Brings together daily cash flows, NSDL fortnightly sector flows, bulk/block deals, SAST filings, monthly mutual-fund portfolios and quarterly shareholding into colourful infographics: a sector treemap, a rotation quadrant, a flow heatmap and a smart-money strength score for each stock. Every figure carries its “data last updated on” date, and past snapshots are kept for then-vs-now comparison.",
+    chips: ["FII / FPI","Mutual funds","Sector rotation","Smart-money score"],
+    logo: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="32" cy="32" r="24"/><path d="M32 8v48M8 32h48" stroke-width="2" stroke-opacity=".45"/>
+      <path d="M18 40 30 28 38 34 48 20"/><path d="M41 20h7v7"/></svg>`
+  },
+  {
+    title: "Participant F&O Bias Matrix",
+    tag: "NIFTY Derivatives · Who Is Positioned How",
+    url: "https://participant-bias-matrix.streamlit.app",
+    accent: "#f2711c", accent2: "#e0434b",
+    isNew: true,
+    desc: "Reads NSE’s participant-wise open interest and volume — FIIs, DIIs, proprietary traders and clients — across index futures and options, together with FII derivatives statistics, and turns them into short- and medium-term NIFTY bias ratios. Easy infographics show who is net long or short and how that positioning is shifting day by day. Useful for spotting a change in market bias from the way the big participants are positioned.",
+    chips: ["Participant OI","FII derivatives","Long/short ratio","NIFTY bias"],
+    logo: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="8" width="20" height="20" rx="3"/><rect x="36" y="8" width="20" height="20" rx="3" fill="currentColor" fill-opacity=".3"/>
+      <rect x="8" y="36" width="20" height="20" rx="3" fill="currentColor" fill-opacity=".3"/><rect x="36" y="36" width="20" height="20" rx="3"/>
+      <path d="M14 22 22 14M46 14v8M42 18h8M14 46h8M42 42l8 8M50 42l-8 8"/></svg>`
   }
 ];
 
@@ -389,7 +414,7 @@ const SCANNERS = [
       `<span class="chip${c === 'Paid API data' ? ' paid' : ''}">${c}</span>`).join('');
     return `
       <article class="card${s.isNew ? ' is-new' : ''}" style="--accent:${s.accent};--accent2:${s.accent2}">
-        <span class="num">0${i + 1}</span>
+        <span class="num">${String(i + 1).padStart(2, "0")}</span>
         ${s.isNew ? `<span class="newtag" role="note"><span class="dot" aria-hidden="true"></span>Newly added</span>` : ''}
         <a class="logo-link" href="${s.url}" target="_blank" rel="noopener noreferrer"
            aria-label="Open ${s.title}" title="Open ${s.title}">${s.logo}</a>
